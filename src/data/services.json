@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "cylinder-measurement",
+    "icon": "cylinder",
+    "name": "Cylinder measurement",
+    "summary": "Schedule a factory visit for a single jersey, double jersey or jacquard cylinder. We record dimensions and review the specification before ordering.",
+    "send": ["Machine brand and model", "Cylinder diameter, gauge and needle count", "Factory location"]
+  },
+  {
+    "slug": "machine-troubleshooting",
+    "icon": "tools",
+    "name": "Machine troubleshooting",
+    "summary": "Tell us your machine brand, model and symptoms. Our team will review the issue and arrange on-site assistance where needed.",
+    "send": ["Machine brand and model", "What the machine is doing, and since when", "Photos or a short video of the fault"]
+  },
+  {
+    "slug": "replacement-parts-sourcing",
+    "icon": "parts",
+    "name": "Replacement parts sourcing",
+    "summary": "Send a part number or describe the existing component. We check fit, availability and delivery options before preparing an offer.",
+    "send": ["Part number, or a photo of the existing part", "Machine brand, model and gauge", "Quantity required"]
+  },
+  {
+    "slug": "installation-after-sales",
+    "icon": "machine",
+    "name": "Installation & after-sales support",
+    "summary": "Discuss commissioning, service visits and maintenance requirements for your knitting equipment.",
+    "send": ["Machines to be installed or serviced", "Factory location and preferred dates", "Any open issues from the last visit"]
+  }
+]

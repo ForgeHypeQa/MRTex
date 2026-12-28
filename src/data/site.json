@@ -1,0 +1,28 @@
+{
+  "name": "M.R. TEX",
+  "slogan": "For your textile needs",
+  "description": "HUIXING circular knitting machines, replacement cylinders and multi-brand spare parts with on-site technical service from M.R. TEX in Dhaka, Bangladesh.",
+  "siteUrl": "",
+  "language": "en",
+  "principalBrand": "HUIXING",
+
+  "city": "Dhaka",
+  "country": "Bangladesh",
+  "countryCode": "BD",
+  "streetAddress": "",
+  "postalCode": "",
+  "mapUrl": "",
+  "openingHours": "",
+
+  "phones": [
+    { "display": "+880 1911 677701", "tel": "+8801911677701" },
+    { "display": "+880 1911 677612", "tel": "+8801911677612" },
+    { "display": "+880 1711 003290", "tel": "+8801711003290" }
+  ],
+  "whatsapp": "8801911677701",
+  "email": "mrtexinfo2010@gmail.com",
+  "facebookUrl": "",
+
+  "formEndpoint": "",
+  "analytics": { "googleTagId": "" }
+}

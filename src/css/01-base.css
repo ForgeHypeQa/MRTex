@@ -1,0 +1,309 @@
+/* ==========================================================================
+   M.R. TEX — base: fonts, design tokens, reset, typography
+   Files in src/css are joined in name order into assets/css/site.css
+   ========================================================================== */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-700-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* colour */
+  --black: #090909;
+  --ink: #111;
+  --coal: #212121;
+  --orange: #ff5b16;
+  --orange-hover: #ff7637;
+  --orange-ink: #c2410c; /* orange for small text on white: passes AA */
+  --grey: #f3f3f3;
+  --grey-soft: #f5f5f5;
+  --line: #d4d4d4;
+  --muted: #555;
+  --on-dark: #c8c8c8;
+
+  /* type */
+  --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  --body: Arial, Helvetica, sans-serif;
+  --mono: "Courier New", ui-monospace, monospace;
+
+  /* layout */
+  --header: 76px;
+  --gap: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 14px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 var(--body);
+  color: var(--ink);
+  background: #fff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul[class],
+ol[class],
+.crumbs ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 30;
+  padding: 12px 18px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: min(88%, 1370px);
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------ icons */
+
+.i {
+  display: block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------- typography */
+
+h1,
+h2,
+h3,
+.h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-style: italic;
+  font-size: clamp(60px, 7.9vw, 132px);
+  line-height: 0.87;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+h2 {
+  font-size: clamp(36px, 4vw, 68px);
+  line-height: 1.08;
+  margin: 10px 0 25px;
+}
+
+/* The slash is decoration: the second declaration gives it empty alt text. */
+h2::before {
+  content: "/";
+  content: "/" / "";
+  margin-right: 14px;
+  font-weight: 400;
+  color: var(--orange);
+}
+
+h3,
+.h3,
+h2.h3 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h2.h3::before {
+  content: none;
+}
+
+.italic {
+  font-style: italic;
+}
+
+p {
+  color: var(--muted);
+  font-size: clamp(16px, 1.28vw, 20px);
+  line-height: 1.62;
+}
+
+p + p {
+  margin-top: 15px;
+}
+
+.lead {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+
+.kicker,
+.tag,
+.hits,
+.crumbs,
+.label {
+  font: 700 12px/1.4 var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kicker::before {
+  content: "";
+  flex: none;
+  width: 31px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.fine {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.linkish {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .wrap {
+    width: 92%;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header: 66px;
+  }
+}
+
+@media (max-width: 540px) {
+  .wrap {
+    width: 90%;
+  }
+
+  .kicker,
+  .tag,
+  .hits,
+  .crumbs,
+  .label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

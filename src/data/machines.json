@@ -1,0 +1,391 @@
+{
+  "brand": "HUIXING",
+  "families": [
+    {
+      "slug": "single-jersey",
+      "name": "Single jersey",
+      "image": "single-jersey",
+      "blurb": "Plain jersey, piqué and stretch fabrics, with open-width, body-size and high-speed options."
+    },
+    {
+      "slug": "double-jersey",
+      "name": "Double jersey",
+      "image": "double-jersey",
+      "blurb": "Rib, interlock and spacer fabrics on dial-and-cylinder machines."
+    },
+    {
+      "slug": "jacquard",
+      "name": "Jacquard",
+      "image": "two-way-jacquard",
+      "blurb": "Computerized single and double jersey patterning, from mesh to coarse-gauge fashion fabrics."
+    },
+    {
+      "slug": "terry-and-fleece",
+      "name": "Terry & fleece",
+      "image": "jacquard",
+      "blurb": "Dedicated set-ups for terry loop and three-thread fleece."
+    },
+    {
+      "slug": "auto-striping",
+      "name": "Auto-striping",
+      "image": "auto-striping",
+      "blurb": "Computerized striping with four- or six-colour yarn changers."
+    }
+  ],
+  "specColumns": [
+    "Diameter",
+    "Feeders",
+    "Gauge",
+    "RPM",
+    "Power"
+  ],
+  "machines": [
+    {
+      "slug": "single-jersey-circular",
+      "legacyIndex": 0,
+      "family": "Single jersey",
+      "name": "Single jersey circular",
+      "summary": "For plain jersey, piqué and stretch fabrics. Ask about conversions for terry or three-thread fleece.",
+      "specSummary": "25–44″ • 7–42G at 3 feeders per inch | 30–72″ • 12–32G at 6 feeders per inch",
+      "specRows": [
+        {
+          "diameter": "25–44″",
+          "feeders": "75–132F",
+          "gauge": "7–42G",
+          "rpm": "18–40",
+          "power": "3.7–5.5 kW"
+        },
+        {
+          "diameter": "25–44″",
+          "feeders": "80–140F",
+          "gauge": "—",
+          "rpm": "—",
+          "power": "—"
+        },
+        {
+          "diameter": "25–44″",
+          "feeders": "100–176F",
+          "gauge": "—",
+          "rpm": "—",
+          "power": "—"
+        },
+        {
+          "diameter": "30–72″",
+          "feeders": "180–432F",
+          "gauge": "12–32G",
+          "rpm": "7–40",
+          "power": "—"
+        }
+      ],
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0,
+      "featured": 2
+    },
+    {
+      "slug": "open-width-single-jersey",
+      "legacyIndex": 1,
+      "family": "Single jersey",
+      "name": "Open-width single jersey",
+      "summary": "Specify finished width, fabric weight and yarn count for open-width production.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "body-size-circular",
+      "legacyIndex": 2,
+      "family": "Single jersey",
+      "name": "Body-size circular",
+      "summary": "Send your garment size range, target diameter and gauge for a body-size configuration.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "high-speed-single-hx-s",
+      "legacyIndex": 3,
+      "family": "Single jersey",
+      "name": "High-speed single • HX-S",
+      "summary": "Ask about the HX-S series for single-knit production. Include your daily output target.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "lycra-single-jersey-hx-s-op",
+      "legacyIndex": 4,
+      "family": "Single jersey",
+      "name": "Lycra single jersey • HX-S-OP",
+      "summary": "Include the elastane percentage, yarn specification and required fabric width.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "universal-high-speed-single",
+      "legacyIndex": 5,
+      "family": "Single jersey",
+      "name": "Universal high-speed single",
+      "summary": "Describe the fabrics you switch between and the gauge range you need.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "new-style-high-speed-single",
+      "legacyIndex": 6,
+      "family": "Single jersey",
+      "name": "New-style high-speed single",
+      "summary": "Request the current generation and its options for your fabric construction.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "computerized-single-jersey",
+      "legacyIndex": 7,
+      "family": "Single jersey",
+      "name": "Computerized single jersey",
+      "summary": "Share your fabric specifications and required electronic controls.",
+      "image": "single-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "double-jersey-circular",
+      "legacyIndex": 8,
+      "family": "Double jersey",
+      "name": "Double jersey circular",
+      "summary": "For rib, interlock and spacer fabrics. Check dial and cylinder settings for the required structure.",
+      "specSummary": "25–44″ • 7–18G • 15–30 rpm • 3.7–5.5 kW at 2 feeders per inch",
+      "specRows": [
+        {
+          "diameter": "25–44″",
+          "feeders": "50–88F",
+          "gauge": "7–18G",
+          "rpm": "15–30",
+          "power": "3.7–5.5 kW"
+        },
+        {
+          "diameter": "25–44″",
+          "feeders": "52–94F",
+          "gauge": "—",
+          "rpm": "—",
+          "power": "—"
+        },
+        {
+          "diameter": "25–44″",
+          "feeders": "60–106F",
+          "gauge": "—",
+          "rpm": "—",
+          "power": "—"
+        },
+        {
+          "diameter": "25–44″",
+          "feeders": "70–122F",
+          "gauge": "—",
+          "rpm": "—",
+          "power": "—"
+        }
+      ],
+      "image": "double-jersey",
+      "imageIsExact": false,
+      "video": 0,
+      "featured": 3
+    },
+    {
+      "slug": "double-sided-cutting-machine",
+      "legacyIndex": 9,
+      "family": "Double jersey",
+      "name": "Double-sided cutting machine",
+      "summary": "Discuss your cutting and take-down requirements for double-knit fabric.",
+      "image": "double-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "high-speed-double-hx-d",
+      "legacyIndex": 10,
+      "family": "Double jersey",
+      "name": "High-speed double • HX-D",
+      "summary": "Request an HX-D configuration for your yarn count and target production rate.",
+      "image": "double-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "universal-high-speed-double",
+      "legacyIndex": 11,
+      "family": "Double jersey",
+      "name": "Universal high-speed double",
+      "summary": "Tell us which double-knit structures you plan to run on the same line.",
+      "image": "double-jersey",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "two-way-dial-and-cylinder-jacquard",
+      "legacyIndex": 12,
+      "family": "Jacquard",
+      "name": "Two-way dial and cylinder jacquard",
+      "summary": "Computerized double jersey with two-way selection on each bed.",
+      "specSummary": "38″ • 72 feeders • 24G • 15 rpm • 4 kW",
+      "specRows": [
+        {
+          "diameter": "38″",
+          "feeders": "72F",
+          "gauge": "24G",
+          "rpm": "15",
+          "power": "4 kW"
+        }
+      ],
+      "image": "two-way-jacquard",
+      "imageIsExact": true,
+      "fabricSample": "jacquard-fabric-sample",
+      "video": 2,
+      "featured": 1
+    },
+    {
+      "slug": "high-feeder-computerized-jacquard",
+      "legacyIndex": 13,
+      "family": "Jacquard",
+      "name": "High-feeder computerized jacquard",
+      "summary": "Two-way cylinder selection. Share pattern repeat and output requirements.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 1
+    },
+    {
+      "slug": "three-way-mesh-jacquard",
+      "legacyIndex": 14,
+      "family": "Jacquard",
+      "name": "Three-way mesh jacquard",
+      "summary": "Three-way selection on both dial and cylinder for mesh pattern enquiries.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 1
+    },
+    {
+      "slug": "double-jersey-transfer-jacquard",
+      "legacyIndex": 15,
+      "family": "Jacquard",
+      "name": "Double jersey transfer jacquard",
+      "summary": "Discuss transfer patterns, rib structures and your fabric sample.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 2
+    },
+    {
+      "slug": "two-sided-servo-jacquard",
+      "legacyIndex": 16,
+      "family": "Jacquard",
+      "name": "Two-sided servo jacquard",
+      "summary": "Computerized patterning on both faces with electronic and servo take-down.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 1
+    },
+    {
+      "slug": "double-jersey-computerized-jacquard",
+      "legacyIndex": 17,
+      "family": "Jacquard",
+      "name": "Double jersey computerized jacquard",
+      "summary": "Send the pattern repeat, fabric weight and gauge for a configuration review.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 2
+    },
+    {
+      "slug": "coarse-gauge-jacquard",
+      "legacyIndex": 18,
+      "family": "Jacquard",
+      "name": "Coarse-gauge jacquard",
+      "summary": "Single and double jersey options for chunky, textured fashion fabrics.",
+      "specSummary": "3–12G",
+      "specRows": [
+        {
+          "diameter": "—",
+          "feeders": "—",
+          "gauge": "3–12G",
+          "rpm": "—",
+          "power": "—"
+        }
+      ],
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 1,
+      "featured": 4
+    },
+    {
+      "slug": "double-jersey-dial-and-cylinder-jacquard",
+      "legacyIndex": 19,
+      "family": "Jacquard",
+      "name": "Double jersey dial and cylinder jacquard",
+      "summary": "Specify the face and reverse patterns required for computerized knitting.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 2
+    },
+    {
+      "slug": "single-jersey-electronic-jacquard",
+      "legacyIndex": 20,
+      "family": "Jacquard",
+      "name": "Single jersey electronic jacquard",
+      "summary": "Share your single-knit artwork, repeat dimensions and yarn details.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 1
+    },
+    {
+      "slug": "double-jersey-weft-dial-jacquard",
+      "legacyIndex": 21,
+      "family": "Jacquard",
+      "name": "Double jersey weft-dial jacquard",
+      "summary": "Ask about weft-dial configurations for your double jersey pattern.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 2
+    },
+    {
+      "slug": "high-speed-single-terry",
+      "legacyIndex": 22,
+      "family": "Terry & fleece",
+      "name": "High-speed single terry",
+      "summary": "Specify loop height, yarn count and fabric weight. Ask about a dedicated terry setup.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "high-speed-three-thread-fleece",
+      "legacyIndex": 23,
+      "family": "Terry & fleece",
+      "name": "High-speed three-thread fleece",
+      "summary": "Provide face, tie and backing yarn specifications for three-end fleece.",
+      "image": "jacquard",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "computerized-single-auto-striping",
+      "legacyIndex": 24,
+      "family": "Auto-striping",
+      "name": "Computerized single auto-striping",
+      "summary": "Also listed as auto-stripper. Send the stripe repeat and colour sequence.",
+      "image": "auto-striping",
+      "imageIsExact": false,
+      "video": 0
+    },
+    {
+      "slug": "4-6-colour-auto-striping",
+      "legacyIndex": 25,
+      "family": "Auto-striping",
+      "name": "4 / 6 colour auto-striping",
+      "summary": "Ask about four- or six-colour auto-stripper options for your yarn plan.",
+      "image": "auto-striping",
+      "imageIsExact": false,
+      "video": 0
+    }
+  ]
+}

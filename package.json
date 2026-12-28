@@ -1,0 +1,15 @@
+{
+  "name": "mrtex-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "M.R. TEX — HUIXING circular knitting machinery and spare parts, Dhaka. Static website.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "preview": "node tools/build.mjs && node tools/serve.mjs",
+    "check": "node tools/build.mjs && node tools/check-links.mjs"
+  }
+}

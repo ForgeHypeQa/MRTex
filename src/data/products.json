@@ -1,0 +1,135 @@
+{
+  "groups": ["Cylinders", "Feeders", "Lubrication", "Electrical", "Accessories"],
+  "flyerNote": "Archived flyer. Confirm availability and pricing with sales.",
+  "products": [
+    {
+      "slug": "single-jersey-cylinder",
+      "name": "Single Jersey Cylinder",
+      "group": "Cylinders",
+      "tag": "S/J Cylinder",
+      "image": "parts/cylinder-single-jersey.webp",
+      "summary": "Share your machine brand, model, cylinder diameter, gauge and needle count. We can arrange a measurement visit before quoting.",
+      "flyer": "cylinders",
+      "service": "cylinder-measurement",
+      "stockSearch": "cylinder"
+    },
+    {
+      "slug": "double-jersey-cylinder",
+      "name": "Double Jersey Cylinder",
+      "group": "Cylinders",
+      "tag": "D/J Cylinder",
+      "image": "parts/cylinder-double-jersey.webp",
+      "summary": "Share your machine brand, model, cylinder diameter, gauge and needle count. We can arrange a measurement visit before quoting.",
+      "flyer": "cylinders",
+      "service": "cylinder-measurement",
+      "stockSearch": "cylinder"
+    },
+    {
+      "slug": "jacquard-cylinder",
+      "name": "Jacquard Cylinder",
+      "group": "Cylinders",
+      "tag": "Jacquard",
+      "image": "parts/cylinder-jacquard.webp",
+      "summary": "Share your machine brand, model, cylinder diameter, gauge and needle count. We can arrange a measurement visit before quoting.",
+      "flyer": "cylinders",
+      "service": "cylinder-measurement",
+      "stockSearch": "jacquard"
+    },
+    {
+      "slug": "lycra-feeder",
+      "name": "Lycra Feeder",
+      "group": "Feeders",
+      "tag": "WAL 8-4",
+      "image": "parts/lycra-feeder.webp",
+      "thumb": "parts/lycra-feeder-480.webp",
+      "summary": "For elastane feeding enquiries, share the feeder model and mounting details from your current machine.",
+      "flyer": "lycra-feeder",
+      "stockSearch": "lycra"
+    },
+    {
+      "slug": "yarn-stopper",
+      "name": "Yarn Stopper",
+      "group": "Feeders",
+      "tag": "Yarn control",
+      "image": "parts/yarn-stopper.webp",
+      "thumb": "parts/yarn-stopper-480.webp",
+      "summary": "Please include a photo of your existing stopper, its connector and the machine model.",
+      "flyer": "yarn-stopper",
+      "stockSearch": "stopper"
+    },
+    {
+      "slug": "hpf-mist-lubricator",
+      "name": "HPF Mist Lubricator",
+      "group": "Lubrication",
+      "tag": "HPF-093 · Taiwan",
+      "image": "parts/hpf-mist-lubricator.webp",
+      "thumb": "parts/hpf-mist-lubricator-480.webp",
+      "summary": "For circular knitting machine lubrication enquiries, send a photo of your existing oiler and nozzle arrangement.",
+      "flyer": "air-oil-accessories",
+      "stockSearch": "oiler"
+    },
+    {
+      "slug": "air-guns-pipes-nozzles",
+      "name": "Air Guns, Pipes & Nozzles",
+      "group": "Lubrication",
+      "tag": "Air & oil accessories",
+      "image": "flyers/air-oil-accessories.webp",
+      "thumb": "flyers/air-oil-accessories-480.webp",
+      "summary": "Specify the type of nozzle, pipe diameter, fitting and quantity required.",
+      "flyer": "air-oil-accessories",
+      "stockSearch": "nozzle"
+    },
+    {
+      "slug": "abb-inverter-5-5-kw",
+      "name": "ABB Inverter 5.5 kW",
+      "group": "Electrical",
+      "tag": "ABB · 5.5 kW",
+      "image": "parts/abb-inverter.webp",
+      "thumb": "parts/abb-inverter-480.webp",
+      "summary": "Send the full drive code, supply voltage and motor nameplate for an electrical compatibility check.",
+      "flyer": "abb-inverter",
+      "stockSearch": "inverter"
+    },
+    {
+      "slug": "abb-inverter-7-5-kw",
+      "name": "ABB Inverter 7.5 kW",
+      "group": "Electrical",
+      "tag": "ABB · 7.5 kW",
+      "image": "parts/abb-inverter.webp",
+      "thumb": "parts/abb-inverter-480.webp",
+      "summary": "Send the full drive code, supply voltage and motor nameplate for an electrical compatibility check.",
+      "flyer": "abb-inverter",
+      "stockSearch": "inverter"
+    },
+    {
+      "slug": "cylinder-cleaner",
+      "name": "Cylinder Cleaner",
+      "group": "Accessories",
+      "tag": "Knitting accessories",
+      "image": "parts/cylinder-cleaner.webp",
+      "summary": "Please include your machine model, gauge and a photo or part number of the existing component.",
+      "flyer": "cylinder-accessories",
+      "stockSearch": "cylinder cleaner"
+    },
+    {
+      "slug": "cylinder-spring",
+      "name": "Cylinder Spring",
+      "group": "Accessories",
+      "tag": "Knitting accessories",
+      "image": "parts/cylinder-spring.webp",
+      "summary": "Please include your machine model, gauge and a photo or part number of the existing component.",
+      "flyer": "cylinder-accessories",
+      "stockSearch": "cylinder spring"
+    },
+    {
+      "slug": "sinkers-needles",
+      "name": "Sinkers & Needles",
+      "group": "Accessories",
+      "tag": "Knitting accessories",
+      "image": "parts/sinkers-needles.webp",
+      "summary": "Please include your machine model, gauge and a photo or part number of the existing component.",
+      "flyer": "cylinder-accessories",
+      "stockSearch": "sinker"
+    }
+  ]
+}
