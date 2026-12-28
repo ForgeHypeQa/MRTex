@@ -125,12 +125,12 @@ function parts(more=false){
  $('departments').innerHTML=departments.map((d,i)=>'<button aria-pressed="'+(dept===i)+'" onclick="selectSection('+i+')"><i>'+(i===0?'↗':i===8?'…':i)+'</i>'+d+'<strong>'+counts[i]+'</strong></button>').join('')
  let a=hits.filter(i=>!dept||inventory[i][3]===dept)
  $('countStock').textContent=a.length+' results · '+departments[dept]
- $('items').innerHTML=a.slice(0,partLimit).map(i=>{let [p,s,q,g]=inventory[i];return '<div class=stockCard><button class=info onclick="part('+i+')"><small>'+ref(i)+' / '+departments[g]+'</small><b>'+esc(s)+'</b><span>'+(q==null?'Confirm quantity':q===0?'Out of stock':'In stock · '+qty(q))+'</span></button>'+(q?addButton(i):'')+'</div>'}).join('')||'<button onclick="dept=0;$(\'partQ\').value=\'\';$(\'statusQ\').value=2;parts()">No matches · Reset filters</button>'
+ $('items').innerHTML=a.slice(0,partLimit).map(i=>{let [p,s,q,g]=inventory[i];return '<div class="stockCard '+(cart.has(i)?'isSelected':'')+'"><button class=info onclick="part('+i+')"><small>'+ref(i)+' / '+departments[g]+'</small><b>'+esc(s)+'</b><span>'+(q==null?'Confirm quantity':q===0?'Out of stock':'In stock · '+qty(q))+'</span></button>'+(q?addButton(i):'')+'</div>'}).join('')||'<button onclick="dept=0;$(\'partQ\').value=\'\';$(\'statusQ\').value=2;parts()">No matches · Reset filters</button>'
  $('nextPart').hidden=a.length<=partLimit
 }
 function part(i){
  const [p,s,q,g,name,spec,rep]=inventory[i]
- show('<div class=kicker>'+ref(i)+' / '+departments[g]+'</div><h2>'+esc(name)+'</h2><p>'+esc(s)+'</p><h3>'+(q===0?'Out of stock':q==null?'Quantity unconfirmed':'In stock · '+qty(q))+'</h3>'+(spec?'<p>Specification · '+esc(spec)+'</p>':'')+'<small>Store list 2026 · Page '+esc(p)+' · Row '+(i+3)+'</small>'+(rep?'<p>Multiple entries share this description. Check the reference before ordering.</p>':'')+([137,153].includes(i+3)?'<p>Verify the recorded unit and size with sales.</p>':'')+(q?'<button class=blue onclick="increment('+i+');openCart()">+ Add to enquiry cart</button>':'')+'<button class=blue onclick="quote(ref('+i+')+\' / \'+inventory['+i+'][1])">Enquire about this item ↗</button>')
+ show('<div class=kicker>'+ref(i)+' / '+departments[g]+'</div><h2>'+esc(name)+'</h2><p>'+esc(s)+'</p><h3>'+(q===0?'Out of stock':q==null?'Quantity unconfirmed':'In stock · '+qty(q))+'</h3>'+(spec?'<p>Specification · '+esc(spec)+'</p>':'')+'<small>Store list 2026 · Page '+esc(p)+' · Row '+(i+3)+'</small>'+(rep?'<p>Multiple entries share this description. Check the reference before ordering.</p>':'')+([137,153].includes(i+3)?'<p>Verify the recorded unit and size with sales.</p>':'')+(cart.has(i)?'<button class=selectedQty onclick="openCart()">✓ In cart · '+qty(cart.get(i))+' '+unit(i)+' — Edit</button>':'')+(q?'<button class=blue onclick="increment('+i+');openCart()">+ Add to enquiry cart</button>':'')+'<button class=blue onclick="quote(ref('+i+')+\' / \'+inventory['+i+'][1])">Enquire about this item ↗</button>')
 }
 function route(){
  const r=/^#machine-(\d+)$/.exec(location.hash),m=r&&range[+r[1]]
@@ -145,7 +145,7 @@ addEventListener('hashchange',route)
 
 const sales='8801911677701',key='mrtex-enquiry-2026',cart=new Map()
 const available=i=>parseInt(inventory[i]?.[2],10)||0
-const unit=i=>String(inventory[i][2]).replace(/[0-9 ]/g,'')
+const unit=i=>String(inventory[i][2]).replace(/[0-9 ]/g,'').replace(/s$/,cart.get(i)===1?'':'s')
 try{for(const [i,n] of JSON.parse(localStorage.getItem(key)||'[]'))if(Number.isInteger(i)&&Number.isInteger(n)&&n>0&&available(i))cart.set(i,Math.min(n,available(i)))}catch{}
 let timer,notes=''
 function sync(){
@@ -153,7 +153,7 @@ function sync(){
  $('badge').textContent=$('cartSize').textContent=cart.size
 }
 function addButton(i){
- return '<button class=plus aria-label="Add '+ref(i)+' to cart" onclick="increment('+i+')" '+(cart.get(i)===available(i)?'disabled':'')+'>+</button>'+(cart.has(i)?'<button class=inCart onclick="openCart()">Cart · '+cart.get(i)+'</button>':'')
+ return '<button class=plus aria-label="Add '+ref(i)+' to cart" onclick="increment('+i+')" '+(cart.get(i)===available(i)?'disabled':'')+'>+</button>'+(cart.has(i)?'<button class=inCart onclick="openCart()" aria-label="View cart, '+ref(i)+' quantity '+cart.get(i)+' '+unit(i)+'"><em>✓ In cart</em><strong>'+qty(cart.get(i))+' '+unit(i)+'</strong></button>':'')
 }
 function change(i,n){
  if(!available(i)||!Number.isSafeInteger(n)||n<0)return
