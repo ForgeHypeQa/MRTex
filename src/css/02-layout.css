@@ -479,6 +479,11 @@
     margin-right: 5px;
   }
 
+  /* Narrow phones: the enquiry list takes the quote button's place (Quote stays in the dock). */
+  .list-button:not([hidden]) + .btn-sm {
+    display: none;
+  }
+
   .page-head {
     padding: 30px 0 36px;
   }
