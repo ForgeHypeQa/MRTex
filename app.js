@@ -104,7 +104,14 @@ function machine(r){
  let rows=specs[r.source],exact=r.source===11,f=r.group===3?(/double|two-way/i.test(r.name)?2:1):0
  return '<a class=textlink href="#series">← Machines</a><div class=duo><div><img class=feature src="'+photo(r)+'.webp" alt="'+families[r.group]+'"><small>'+(exact?'Two-way dial and cylinder jacquard':'Representative HUIXING machine · Actual configuration may differ')+'</small></div><div><div class=kicker>HUIXING / '+families[r.group]+'</div><h2>'+r.name+'</h2><p>'+r.desc+'</p><button class=blue onclick="machineQuote('+r.i+')">Request a quote ↗</button><h3>Specifications</h3>'+(rows?'<table><thead><tr><th>Diameter</th><th>Feeders</th><th>Gauge</th><th>RPM</th><th>Power</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+row.join('</td><td>')+'</td></tr>').join('')+'</tbody></table>'+(exact?'':'<small>— Confirm with sales for this setup.</small>'):'<p>'+(r.spec||'Diameter, feeders, gauge, speed and motor power depend on the required configuration. Request a technical sheet with your quotation.')+'</p>')+(exact?'<h3>Fabric sample</h3><img class=feature src="fabric.webp" alt="Jacquard sample with contrasting stripes">':'')+'</div></div><div class=duo><div>'+player(f)+'</div><div><div class=kicker>Series video</div><h2>'+films[f][1]+'</h2><p>'+films[f][2]+' · General footage for reference.</p><a href="#films" class=textlink>All videos ↓</a></div></div>'
 }
-const departments=['All parts','Oil & air','Yarn feeding','Electrical','Transmission','Take-down','Knitting','Machine body','Auxiliary']
+const departments=['All parts','Yarn feeding','Knitting head','Oil & air','Electrical controls','Drive & bearings','Fabric take-down','Frame & doors','Other parts & tools']
+const zones=[[24,20],[49,39],[36,34],[79,48],[63,43],[50,74],[25,84]]
+const regroup={18:1,24:1,75:3,76:3,77:3,78:1,79:1,83:1,90:1,91:1,113:5,126:5,128:5,141:7,142:7,180:6,181:6,182:6,183:6,184:6,189:8,195:5,196:5,274:1,287:5,288:5,307:8,308:4,375:5}
+inventory.forEach((r,i)=>r[3]=regroup[i+3]||[0,3,1,4,5,6,2,7,8][r[3]])
+function selectSection(n){
+ dept=n;$('partQ').value='';$('statusQ').value='1';parts()
+ $('results').scrollIntoView({block:'start'})
+}
 const ref=i=>'MR26-'+String(i+3).padStart(3,'0'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const qty=q=>q==null?'Confirm quantity':typeof q==='string'?q:q.toLocaleString('en-US')
 let dept=0,partLimit=24
@@ -112,15 +119,18 @@ function parts(more=false){
  if(!more)partLimit=24
  const v=$('partQ').value.toLowerCase().trim(),st=+$('statusQ').value
  const hits=inventory.map((r,i)=>i).filter(i=>{let [p,s,q,g]=inventory[i];return (st===2||st===(q==null?-1:q===0?0:1))&&v.split(/\s+/).every(w=>clean(s+' '+ref(i)+' '+departments[g]).includes(clean(w)))})
- $('departments').innerHTML=departments.map((d,i)=>'<button aria-pressed="'+(dept===i)+'" onclick="dept='+i+';parts()">'+d+'<strong>'+hits.filter(j=>!i||inventory[j][3]===i).length+'</strong></button>').join('')
+ const counts=departments.map((_,i)=>inventory.filter(r=>r[2]&&(!i||r[3]===i)).length)
+ $('sectionName').textContent=departments[dept]
+ $('pins').innerHTML=zones.map(([x,y],j)=>'<button style="left:'+x+'%;top:'+y+'%" aria-pressed="'+(dept===j+1)+'" title="'+departments[j+1]+'" aria-label="'+departments[j+1]+'" onclick="selectSection('+(j+1)+')">'+(j+1)+'</button>').join('')
+ $('departments').innerHTML=departments.map((d,i)=>'<button aria-pressed="'+(dept===i)+'" onclick="selectSection('+i+')"><i>'+(i===0?'↗':i===8?'…':i)+'</i>'+d+'<strong>'+counts[i]+'</strong></button>').join('')
  let a=hits.filter(i=>!dept||inventory[i][3]===dept)
- $('countStock').textContent=a.length+' records · '+departments[dept]
- $('items').innerHTML=a.slice(0,partLimit).map(i=>{let [p,s,q,g]=inventory[i];return '<button onclick="part('+i+')"><small>'+ref(i)+' / '+departments[g]+'</small><b>'+esc(s)+'</b><span>'+(q==null?'Confirm quantity':q===0?'Out of stock':'In stock · '+qty(q))+icon('ne')+'</span></button>'}).join('')||'<button onclick="dept=0;$(\'partQ\').value=\'\';$(\'statusQ\').value=2;parts()">No matches · Reset filters</button>'
+ $('countStock').textContent=a.length+' results · '+departments[dept]
+ $('items').innerHTML=a.slice(0,partLimit).map(i=>{let [p,s,q,g]=inventory[i];return '<div class=stockCard><button class=info onclick="part('+i+')"><small>'+ref(i)+' / '+departments[g]+'</small><b>'+esc(s)+'</b><span>'+(q==null?'Confirm quantity':q===0?'Out of stock':'In stock · '+qty(q))+'</span></button>'+(q?addButton(i):'')+'</div>'}).join('')||'<button onclick="dept=0;$(\'partQ\').value=\'\';$(\'statusQ\').value=2;parts()">No matches · Reset filters</button>'
  $('nextPart').hidden=a.length<=partLimit
 }
 function part(i){
  const [p,s,q,g,name,spec,rep]=inventory[i]
- show('<div class=kicker>'+ref(i)+' / '+departments[g]+'</div><h2>'+esc(name)+'</h2><p>'+esc(s)+'</p><h3>'+(q===0?'Out of stock':q==null?'Quantity unconfirmed':'In stock · '+qty(q))+'</h3>'+(spec?'<p>Specification · '+esc(spec)+'</p>':'')+'<small>Store list 2026 · Page '+esc(p)+' · Row '+(i+3)+'</small>'+(rep?'<p>Multiple entries share this description. Check the reference before ordering.</p>':'')+([137,153].includes(i+3)?'<p>Verify the recorded unit and size with sales.</p>':'')+'<button class=blue onclick="quote(ref('+i+')+\' / \'+inventory['+i+'][1])">Enquire about this item ↗</button>')
+ show('<div class=kicker>'+ref(i)+' / '+departments[g]+'</div><h2>'+esc(name)+'</h2><p>'+esc(s)+'</p><h3>'+(q===0?'Out of stock':q==null?'Quantity unconfirmed':'In stock · '+qty(q))+'</h3>'+(spec?'<p>Specification · '+esc(spec)+'</p>':'')+'<small>Store list 2026 · Page '+esc(p)+' · Row '+(i+3)+'</small>'+(rep?'<p>Multiple entries share this description. Check the reference before ordering.</p>':'')+([137,153].includes(i+3)?'<p>Verify the recorded unit and size with sales.</p>':'')+(q?'<button class=blue onclick="increment('+i+');openCart()">+ Add to enquiry cart</button>':'')+'<button class=blue onclick="quote(ref('+i+')+\' / \'+inventory['+i+'][1])">Enquire about this item ↗</button>')
 }
 function route(){
  const r=/^#machine-(\d+)$/.exec(location.hash),m=r&&range[+r[1]]
@@ -132,4 +142,56 @@ function route(){
  else if(was){play(0);const el=$(location.hash.slice(1))||$('home');el.scrollIntoView({behavior:'instant'})}
 }
 addEventListener('hashchange',route)
-family(0);render();parts();play(0);route()
+
+const sales='8801911677701',key='mrtex-enquiry-2026',cart=new Map()
+const available=i=>parseInt(inventory[i]?.[2],10)||0
+const unit=i=>String(inventory[i][2]).replace(/[0-9 ]/g,'')
+try{for(const [i,n] of JSON.parse(localStorage.getItem(key)||'[]'))if(Number.isInteger(i)&&Number.isInteger(n)&&n>0&&available(i))cart.set(i,Math.min(n,available(i)))}catch{}
+let timer,notes=''
+function sync(){
+ try{localStorage.setItem(key,JSON.stringify([...cart]))}catch{}
+ $('badge').textContent=$('cartSize').textContent=cart.size
+}
+function addButton(i){
+ return '<button class=plus aria-label="Add '+ref(i)+' to cart" onclick="increment('+i+')" '+(cart.get(i)===available(i)?'disabled':'')+'>+</button>'+(cart.has(i)?'<button class=inCart onclick="openCart()">Cart · '+cart.get(i)+'</button>':'')
+}
+function change(i,n){
+ if(!available(i)||!Number.isSafeInteger(n)||n<0)return
+ if(n)cart.set(i,Math.min(n,available(i)));else cart.delete(i)
+ sync();parts(true)
+}
+function increment(i){
+ change(i,(cart.get(i)||0)+1)
+ $('notice').textContent=ref(i)+' · '+cart.get(i)+' in cart'
+ $('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2000)
+}
+function step(i,d){
+ const top=modal.scrollTop
+ change(i,cart.get(i)+d);openCart();modal.scrollTop=top
+}
+function commitQty(i,el){
+ let n=Number(el.value)
+ if(!Number.isInteger(n)||n<1)n=cart.get(i)
+ change(i,n);el.value=cart.get(i)
+ $('minus'+i).disabled=cart.get(i)<=1;$('more'+i).disabled=cart.get(i)>=available(i)
+}
+function openCart(){
+ $('notice').hidden=true
+ show('<div class=kicker>M.R. TEX / SPARE PARTS</div><h2>Enquiry cart</h2>'+(!cart.size?'<p>Your cart is empty. Tap + on an in-stock part to add it.</p>':[...cart].map(([i,n])=>'<div class=line><small>'+ref(i)+' · Available '+qty(inventory[i][2])+'</small><b>'+esc(inventory[i][1])+'</b><div class=step><button aria-label="Decrease quantity" id=minus'+i+' onclick="step('+i+',-1)" '+(n<=1?'disabled':'')+'>−</button><input type=number inputmode=numeric min=1 max='+available(i)+' value='+n+' aria-label="Quantity for '+ref(i)+'" onchange="commitQty('+i+',this)"><button id=more'+i+' aria-label="Increase quantity" onclick="step('+i+',1)" '+(n>=available(i)?'disabled':'')+'>+</button>'+unit(i)+'<button class=remove onclick="step('+i+',-'+ 'cart.get('+i+'))">Remove</button></div></div>').join('')+'<label>Company, machine model or notes (optional)<textarea rows=2 maxlength=300 oninput="notes=this.value">'+esc(notes)+'</textarea></label><button class=blue onclick="reviewCart()">Review WhatsApp enquiry ↗</button>')+'<button class=textlink onclick="modal.close();location.hash=\'stock\';$(\'stock\').scrollIntoView()">Browse parts</button>')
+}
+function messages(){
+ const intro='Hello M.R. TEX, please quote unit prices, availability and delivery time for the following parts.\n'+(notes.trim()?notes.trim()+'\n':'')
+ const groups=[];let msg=intro
+ for(const [i,n] of cart){
+  const line='\n'+ref(i)+' | '+inventory[i][1]+' | Qty '+n+' '+unit(i)
+  if(msg!==intro&&encodeURIComponent(msg+line).length>1700){groups.push(msg);msg=intro}
+  msg+=line
+ }
+ if(cart.size)groups.push(msg)
+ return groups.map((m,i)=>groups.length===1?m:'Enquiry '+(i+1)+' of '+groups.length+'\n'+m)
+}
+function reviewCart(){
+ const msgs=messages()
+ show('<div class=kicker>M.R. TEX / +'+sales+'</div><h2>Price enquiry</h2><p>Review '+(msgs.length>1?'each of the '+msgs.length+' messages':'the message')+' below. Tap Send in WhatsApp to submit your enquiry.</p>'+msgs.map((m,i)=>'<pre>'+esc(m)+'</pre><a class="blue wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+sales+'?text='+encodeURIComponent(m)+'">Open WhatsApp '+(msgs.length>1?(i+1)+' / '+msgs.length:'')+' ↗</a>').join('')+'<button class=textlink onclick="openCart()">← Edit cart</button>')
+}
+sync();family(0);render();parts();play(0);route()
