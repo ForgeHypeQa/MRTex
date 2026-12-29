@@ -20,7 +20,7 @@ src/
     site.json        company name, phones, WhatsApp, email, address, site address
     machines.json    HUIXING families and the 26 machine configurations
     products.json    featured parts (cylinders, feeders, lubrication, electrical…)
-    stock.json       the 2026 store list, one line per record
+    stock.json       the 2026 store list and the parts finder sections
     services.json    the four technical services
     videos.json      YouTube videos
   templates/       page templates (plain JavaScript template strings)
@@ -29,8 +29,8 @@ src/
     home.mjs  machines.mjs  parts.mjs  pages.mjs
   css/             styles, joined in file-name order into one site.css
   js/              browser scripts
-    site.js          menu, enquiry list, enquiry form, videos (every page)
-    catalog.js       filters for machines, parts and the stock list
+    site.js          menu, enquiry cart, enquiry form, videos (every page)
+    catalog.js       filters for machines, parts and the parts finder
     hero.js          home page slider
 public/            copied as-is: images, fonts, icons
 tools/
@@ -49,7 +49,7 @@ dist/              build output (not committed)
 | `/` | Home |
 | `/machines/` | Machine guide with family filter and search |
 | `/machines/<machine>/` | One page per machine configuration (26) |
-| `/parts/` | Featured parts and the searchable stock list |
+| `/parts/` | Featured parts and the parts finder (tap a machine section, search the stock list) |
 | `/parts/<part>/` | One page per featured part (12) |
 | `/services/` | Technical services |
 | `/about/`, `/contact/`, `/privacy/` | Company, contact and enquiry form, privacy |
@@ -73,16 +73,18 @@ Old single-page addresses such as `/#machine-8` or `/#stock` redirect to the new
 **Stock list** — `src/data/stock.json`, one line per record:
 
 ```json
-{"ref":"MR26-003","page":57,"name":"Fleece Sinker-0.28mm","qty":46500,"department":"Knitting","item":"Fleece Sinker","spec":"0.28mm"}
+{"ref":"MR26-003","page":57,"name":"Fleece Sinker-0.28mm","qty":46500,"section":"Knitting head","item":"Fleece Sinker","spec":"0.28mm"}
 ```
 
-`qty` is a number, a text such as `"3 rolls"`, `0` for out of stock, or `null` when the quantity is not known. `department` must be one of the names in `departments` at the top of the file.
+`qty` is a number, a text such as `"3 rolls"`, `0` for out of stock, or `null` when the quantity is not known. `section` must be one of the names in `sections` at the top of the file.
+
+**Parts finder** — the numbered points on the machine photo come from `sections` in the same file. `number` is the label, and `spot` is the position on the photo as a percentage from the left (`x`) and from the top (`y`). A section without a `spot` (such as "Other parts & tools") appears only in the list. `finderImage` is the photo.
 
 **Add a machine** — add an entry to `machines` in `src/data/machines.json`. The `slug` becomes the page address and must be unique. `family` must match a family name. `specRows` is optional.
 
 **Add a featured part** — add an entry to `products` in `src/data/products.json`. `stockSearch` (optional) lists matching store-list lines on the part's page.
 
-The build stops with a clear message if a slug is duplicated or a family, group, department or image is missing.
+The build stops with a clear message if a slug is duplicated or a family, group, section or image is missing.
 
 ## Images
 
@@ -101,7 +103,7 @@ python3 tools/optimize-images.py new-photo.jpg public/assets/img/parts/new-part-
 
 ## Enquiries
 
-Every "Get a quote" button opens the same enquiry form. Visitors can add stock lines to an enquiry list (kept in their browser) and send everything in one message.
+Every "Get a quote" button opens the same enquiry form. In the parts finder, **+** adds a stock line to the cart and each further press adds one more; the line is marked "In cart" and the quantity can also be typed. The cart is kept in the visitor's browser and goes out as one message.
 
 - **WhatsApp** opens a chat with the sales number and the message filled in.
 - **Email** opens the visitor's mail app with the message filled in.

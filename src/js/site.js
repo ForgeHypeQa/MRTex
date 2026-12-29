@@ -1,5 +1,5 @@
 /* M.R. TEX — runs on every page.
-   Navigation, the enquiry list, the enquiry form (WhatsApp / email / optional
+   Navigation, the enquiry cart, the enquiry form (WhatsApp / email / optional
    form endpoint) and click-to-load videos. No dependencies. */
 (() => {
   'use strict';
@@ -30,38 +30,56 @@
     if (target) location.replace(config.root + target);
   }
 
-  /* ---------------------------------------------------------- enquiry list */
+  /* ---------------------------------------------------------- enquiry cart */
+  // Lines the visitor wants a price for: [{ ref, name, page, qty }]. Kept in this browser only.
 
   const STORAGE_KEY = 'mrtex-enquiry-list';
   let list = [];
   try {
-    list = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    list = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).map((entry) => ({ ...entry, qty: Math.max(1, parseInt(entry.qty, 10) || 1) }));
   } catch {
-    list = []; // storage blocked: the list still works for this page view
+    list = []; // storage blocked: the cart still works for this page view
   }
 
-  const saveList = () => {
+  const store = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch {
       /* ignore */
     }
-    renderList();
+  };
+  const find = (ref) => list.find((entry) => entry.ref === ref);
+
+  /** Set a line's quantity. Zero or less takes it out of the cart. */
+  const setQty = (line, qty) => {
+    const entry = find(line.ref);
+    if (qty <= 0) list = list.filter((other) => other.ref !== line.ref);
+    else if (entry) entry.qty = qty;
+    else list.push({ ref: line.ref, name: line.name, page: line.page, qty });
+    store();
   };
 
   const closeIcon = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
 
-  function renderList() {
-    for (const button of $$('[data-add]')) {
-      const added = list.some((entry) => entry.ref === button.closest('[data-ref]').dataset.ref);
-      button.setAttribute('aria-pressed', String(added));
-      $('span', button).textContent = added ? 'Added' : 'Add to enquiry';
+  /** Stock cards: show the stepper and the "In cart" flag for lines that are in the cart. */
+  function renderCards() {
+    for (const card of $$('.part[data-ref]')) {
+      const entry = find(card.dataset.ref);
+      const input = $('[data-qty]', card);
+      card.classList.toggle('in-cart', Boolean(entry));
+      $('.in-cart-flag', card).hidden = !entry;
+      $('[data-step="-1"]', card).hidden = !entry;
+      input.hidden = !entry;
+      if (document.activeElement !== input) input.value = entry ? entry.qty : '';
     }
+  }
 
-    const counter = $('.list-button');
-    counter.hidden = list.length === 0;
-    $('[data-list-count]', counter).textContent = list.length;
+  function renderCounts() {
+    for (const counter of $$('[data-cart-count]')) counter.textContent = list.length;
+  }
 
+  /** The cart inside each enquiry form. */
+  function renderBaskets() {
     for (const form of $$('[data-enquiry]')) {
       const basket = $('[data-basket]', form);
       basket.hidden = list.length === 0;
@@ -76,25 +94,26 @@
         ref.textContent = `${entry.ref} · store list p.${entry.page}`;
         label.append(ref);
         const qty = document.createElement('input');
-        qty.value = entry.qty || '';
-        qty.placeholder = 'Qty';
+        qty.value = entry.qty;
         qty.inputMode = 'numeric';
         qty.setAttribute('aria-label', `Quantity for ${entry.name}`);
         qty.addEventListener('input', () => {
-          entry.qty = qty.value.trim();
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-          } catch {
-            /* ignore */
+          const value = parseInt(qty.value, 10);
+          if (value > 0) {
+            setQty(entry, value);
+            renderCards();
           }
+        });
+        qty.addEventListener('change', () => {
+          if (!(parseInt(qty.value, 10) > 0)) qty.value = entry.qty;
         });
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.innerHTML = closeIcon;
         remove.setAttribute('aria-label', `Remove ${entry.name}`);
         remove.addEventListener('click', () => {
-          list = list.filter((other) => other.ref !== entry.ref);
-          saveList();
+          setQty(entry, 0);
+          renderCart();
         });
         li.append(label, qty, remove);
         ul.append(li);
@@ -102,12 +121,67 @@
     }
   }
 
+  function renderCart() {
+    renderCards();
+    renderCounts();
+    renderBaskets();
+  }
+
+  /* A short confirmation after each change, with a way into the cart. */
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.hidden = true;
+  const toastText = document.createElement('span');
+  const toastLink = document.createElement('button');
+  toastLink.type = 'button';
+  toastLink.dataset.quote = '';
+  toastLink.textContent = 'View cart';
+  toast.append(toastText, toastLink);
+  document.body.append(toast);
+  let toastTimer;
+  const announce = (message) => {
+    toastText.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast.hidden = true), 3500);
+    const button = $('[data-cart-button]');
+    button.classList.remove('bump');
+    void button.offsetWidth; // restart the animation
+    button.classList.add('bump');
+  };
+
+  const lineOf = (element) => {
+    const { ref, name, page } = element.closest('[data-ref]').dataset;
+    return { ref, name, page };
+  };
+
+  // + and − on a stock card: every press of + adds one more
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-add]');
-    if (!button) return;
-    const { ref, name, page } = button.closest('[data-ref]').dataset;
-    list = list.some((entry) => entry.ref === ref) ? list.filter((entry) => entry.ref !== ref) : [...list, { ref, name, page, qty: '' }];
-    saveList();
+    const step = event.target.closest('[data-step]');
+    if (step) {
+      const line = lineOf(step);
+      const qty = (find(line.ref)?.qty || 0) + Number(step.dataset.step);
+      setQty(line, qty);
+      renderCart();
+      announce(qty > 0 ? `In cart: ${line.name} × ${qty}` : `Removed from cart: ${line.name}`);
+      return;
+    }
+    if (event.target.closest('[data-clear-cart]')) {
+      list = [];
+      store();
+      renderCart();
+    }
+  });
+
+  // Typing a quantity on a stock card
+  document.addEventListener('change', (event) => {
+    if (!event.target.matches('.part [data-qty]')) return;
+    const line = lineOf(event.target);
+    const qty = parseInt(event.target.value, 10) || 0;
+    setQty(line, qty);
+    renderCart();
+    announce(qty > 0 ? `In cart: ${line.name} × ${qty}` : `Removed from cart: ${line.name}`);
   });
 
   /* ---------------------------------------------------------- enquiry form */
@@ -144,7 +218,7 @@
     if (value('product')) lines.push(`Product / service: ${value('product')}`);
     if (list.length) {
       lines.push('Parts:');
-      for (const entry of list) lines.push(`- ${entry.ref} ${entry.name} (store list p.${entry.page})${entry.qty ? ` x ${entry.qty}` : ''}`);
+      for (const entry of list) lines.push(`- ${entry.qty} x ${entry.name} [${entry.ref}, store list p.${entry.page}]`);
     }
     if (value('notes')) lines.push(`Requirements: ${value('notes')}`);
     lines.push('', `Name: ${value('person')}`);
@@ -179,7 +253,8 @@
           if (!response.ok) throw new Error(String(response.status));
           form.reset();
           list = [];
-          saveList();
+          store();
+          renderCart();
           status.textContent = 'Sent. Sales will reply shortly.';
         } catch {
           status.textContent = `Could not send right now. Please use WhatsApp, email or call ${config.phone.display}.`;
@@ -198,7 +273,7 @@
     });
   }
 
-  renderList();
+  renderCart();
 
   /* ---------------------------------------------------------------- videos */
 

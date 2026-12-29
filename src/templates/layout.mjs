@@ -48,7 +48,7 @@ ${brand(ctx)}
 <nav id="nav" aria-label="Main">
 ${NAV.map((item) => `<a href="${ctx.root}${item.href}"${page.nav === item.key ? ' aria-current="page"' : ''}>${item.label}</a>`).join('\n')}
 </nav>
-<button class="list-button" type="button" data-quote hidden><span class="sr-only">Enquiry list, items:</span>${icon('list')}<b data-list-count>0</b></button>
+<button class="cart-button" type="button" data-quote data-cart-button><span class="sr-only">Enquiry cart, items:</span>${icon('cart')}<b data-cart-count>0</b></button>
 <a class="btn btn-sm" href="${ctx.root}contact/#enquiry" data-quote>Get a Quote ${icon('ne')}</a>
 <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">${icon('menu')}</button>
 </div>

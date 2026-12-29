@@ -6,13 +6,14 @@ const isAvailable = (item) => item.qty !== 0 && item.qty != null;
 export const partsIndex = (ctx) => {
   const { root, site, data } = ctx;
   const { products, groups } = data.products;
-  const { items, departments, list } = data.stock;
+  const { items, sections, list, finderImage } = data.stock;
+  const count = (name) => available.filter((i) => i.section === name).length;
   const available = items.filter(isAvailable);
 
   const body = `${pageHead({
     kicker: `${site.name} / Catalogue`,
     title: 'Spare parts',
-    intro: `Cylinders, feeders, lubrication, electrical and knitting parts for circular knitting machines. ${available.length} lines are in stock on the 2026 store list.`,
+    intro: `Cylinders, feeders, lubrication, electrical and knitting parts for circular knitting machines. Tap the machine in the parts finder to browse ${available.length} lines in stock.`,
     crumbs: [{ label: 'Home', href: root }, { label: 'Spare Parts' }],
   })}
 
@@ -21,7 +22,7 @@ export const partsIndex = (ctx) => {
 <p class="kicker">Featured parts</p>
 <div class="heading">
 <h2>Parts we supply</h2>
-<a class="textlink" href="#stock">Search parts in stock ${icon('down')}</a>
+<a class="textlink" href="#stock">Open the parts finder ${icon('down')}</a>
 </div>
 <div class="chips" role="group" aria-label="Part group">
 <button type="button" data-group="" aria-pressed="true">All parts</button>
@@ -36,11 +37,31 @@ ${products.map((p) => productCard(ctx, p)).join('\n')}
 <section class="section grey" id="stock">
 <div class="wrap" data-stock>
 <p class="kicker">${esc(site.name)} / ${esc(list)}</p>
-<h2>Stock list</h2>
-<p class="lead">Quantities reflect the 2026 store list. Add the lines you need to your enquiry and we will confirm the balance and machine fit before you order.</p>
-<div class="departments" role="group" aria-label="Department">
-<button type="button" data-dept="" aria-pressed="true">All parts<strong>${available.length}</strong></button>
-${departments.map((d) => `<button type="button" data-dept="${esc(d)}" aria-pressed="false">${esc(d)}<strong>${available.filter((i) => i.department === d).length}</strong></button>`).join('\n')}
+<h2>Parts finder</h2>
+<p class="lead">Tap a number to see parts for that section. Use + to add an item to your price enquiry.</p>
+<div class="finder">
+<figure class="finder-map">
+${image(ctx, finderImage, { alt: 'Circular knitting machine with numbered sections' })}
+${sections
+  .filter((s) => s.spot)
+  .map(
+    (s) =>
+      `<button type="button" class="spot" style="left:${s.spot.x}%;top:${s.spot.y}%" data-section="${esc(s.name)}" aria-pressed="false"><span aria-hidden="true">${s.number}</span><span class="sr-only">${esc(s.name)}</span></button>`
+  )
+  .join('\n')}
+</figure>
+<div>
+<p class="label">Machine sections</p>
+<div class="sections" role="group" aria-label="Machine section">
+<button type="button" class="all" data-section="" aria-pressed="true"><b>${icon('ne')}</b><span>All parts</span><strong>${available.length}</strong></button>
+${sections.map((s) => `<button type="button" data-section="${esc(s.name)}" aria-pressed="false"><b>${s.number || '…'}</b><span>${esc(s.name)}</span><strong>${count(s.name)}</strong></button>`).join('\n')}
+</div>
+<p class="fine">Approximate locations · Confirm compatibility with your machine model. Stock reflects the 2026 store list.</p>
+</div>
+</div>
+<div class="list-head" id="parts-list">
+<h3 data-stock-title>All parts</h3>
+<button class="btn" type="button" data-quote>${icon('cart')}<span>View cart (<b data-cart-count>0</b>)</span></button>
 </div>
 <div class="tools">
 <label class="search">${icon('search')}<input type="search" data-stock-search placeholder="Part, size, model or reference" aria-label="Find a part"></label>
@@ -97,7 +118,7 @@ export const productPage = (ctx, product) => {
   const service = product.service && data.services.find((s) => s.slug === product.service);
   const words = (product.stockSearch || '').split(/\s+/).filter(Boolean).map(searchKey);
   const matches = words.length
-    ? data.stock.items.filter((i) => isAvailable(i) && words.every((w) => searchKey(`${i.name} ${i.ref} ${i.department}`).includes(w)))
+    ? data.stock.items.filter((i) => isAvailable(i) && words.every((w) => searchKey(`${i.name} ${i.ref} ${i.section}`).includes(w)))
     : [];
   const others = products.filter((p) => p.slug !== product.slug);
   // Same group first, then the rest of the range, four cards in all.

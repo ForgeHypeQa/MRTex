@@ -1,4 +1,4 @@
-/* M.R. TEX — filters for the machine guide, the featured parts and the stock list.
+/* M.R. TEX — filters for the machine guide, the featured parts and the parts finder.
    Everything is already in the HTML; these filters only show and hide it. */
 (() => {
   'use strict';
@@ -86,19 +86,20 @@
     );
   }
 
-  /* ------------------------------------------------------------ stock list */
+  /* ---------------------------------------------- parts finder + stock list */
 
   const stock = $('[data-stock]');
   if (stock) {
     const PAGE = 24;
     const search = $('[data-stock-search]', stock);
     const status = $('[data-stock-status]', stock);
-    const departments = $$('[data-dept]', $('.departments', stock));
+    const choosers = $$('button[data-section]', stock); // numbered spots on the machine + the section list
     const items = $$('[data-stock-list] > *', stock);
+    const title = $('[data-stock-title]', stock);
     const hits = $('[data-stock-hits]', stock);
     const empty = $('[data-stock-empty]', stock);
     const more = $('[data-stock-more]', stock);
-    let department = '';
+    let section = '';
     let limit = PAGE;
 
     const apply = (keepLimit = false) => {
@@ -107,25 +108,31 @@
       const matched = items.filter(
         (item) => (status.value === 'all' || item.dataset.status === status.value) && query.every((word) => item.dataset.k.includes(word))
       );
-      for (const button of departments) {
-        const name = button.dataset.dept;
-        $('strong', button).textContent = matched.filter((item) => !name || item.dataset.dept === name).length;
+      for (const button of choosers) {
+        const name = button.dataset.section;
+        const count = matched.filter((item) => !name || item.dataset.section === name).length;
+        const label = $('strong', button);
+        if (label) label.textContent = count;
+        button.classList.toggle('none', count === 0); // sections with nothing for this search fade out
+        button.setAttribute('aria-pressed', String(name === section));
       }
-      press(departments, departments.find((button) => button.dataset.dept === department));
 
-      const inDepartment = matched.filter((item) => !department || item.dataset.dept === department);
-      const visible = new Set(inDepartment.slice(0, limit));
+      const inSection = matched.filter((item) => !section || item.dataset.section === section);
+      const visible = new Set(inSection.slice(0, limit));
       for (const item of items) item.hidden = !visible.has(item);
 
-      hits.textContent = `${inDepartment.length} records · ${department || 'All parts'}`;
-      empty.hidden = inDepartment.length > 0;
-      more.hidden = inDepartment.length <= limit;
+      title.textContent = section || 'All parts';
+      hits.textContent = `${inSection.length} ${inSection.length === 1 ? 'record' : 'records'}${search.value.trim() ? ` for “${search.value.trim()}”` : ''}`;
+      empty.hidden = inSection.length > 0;
+      more.hidden = inSection.length <= limit;
     };
 
-    departments.forEach((button) =>
+    choosers.forEach((button) =>
       button.addEventListener('click', () => {
-        department = button.dataset.dept;
+        // tapping the active number again goes back to all parts
+        section = button.classList.contains('spot') && section === button.dataset.section ? '' : button.dataset.section;
         apply();
+        $('#parts-list').scrollIntoView({ block: 'start' });
       })
     );
     search.addEventListener('input', () => apply());
@@ -135,14 +142,14 @@
       apply(true);
     });
     $('[data-stock-reset]', stock).addEventListener('click', () => {
-      department = '';
+      section = '';
       search.value = '';
       status.value = 'all';
       apply();
     });
 
     if (params.get('q')) search.value = params.get('q');
-    if (departments.some((button) => button.dataset.dept === params.get('dept'))) department = params.get('dept');
+    if (choosers.some((button) => button.dataset.section === params.get('section'))) section = params.get('section');
     apply();
   }
 })();

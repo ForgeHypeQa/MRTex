@@ -68,18 +68,22 @@ export const productCard = (ctx, product, heading = 'h3') =>
     attrs: `data-group="${esc(product.group)}"`,
   });
 
-/** One line of the store list. Filtering reads the data-* attributes. */
+/**
+ * One line of the store list. Filtering reads the data-* attributes;
+ * site.js turns the + button into a quantity stepper once the line is in the cart.
+ */
 export const stockItem = (item) => {
   const status = stockStatus(item.qty);
+  const name = esc(item.name);
   const notes = [
     item.sharedDescription ? 'Several entries share this description. Quote the reference when ordering.' : '',
     item.verifyUnit ? 'Verify the recorded unit and size with sales.' : '',
   ].filter(Boolean);
-  return `<li class="part" data-dept="${esc(item.department)}" data-status="${status}" data-k="${searchKey(`${item.name} ${item.ref} ${item.department}`)}" data-ref="${esc(item.ref)}" data-page="${item.page}" data-name="${esc(item.name)}">
-<p class="meta">${esc(item.ref)} / ${esc(item.department)}</p>
-<h3>${esc(item.name)}</h3>
+  return `<li class="part" data-section="${esc(item.section)}" data-status="${status}" data-k="${searchKey(`${item.name} ${item.ref} ${item.section}`)}" data-ref="${esc(item.ref)}" data-page="${item.page}" data-name="${name}">
+<p class="meta"><span>${esc(item.ref)} / ${esc(item.section)}</span><span class="in-cart-flag" hidden>${icon('check')} In cart</span></p>
+<h3>${name}</h3>
 ${notes.map((n) => `<p class="note">${n}</p>`).join('')}
-<div class="row"><span class="avail s${status}">${esc(stockLabel(item.qty))}</span><button type="button" class="add" data-add aria-pressed="false">${icon('plus')}<span>Add to enquiry</span></button></div>
+<div class="row"><span class="avail s${status}">${esc(stockLabel(item.qty))}</span><div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One fewer: ${name}" hidden>${icon('minus')}</button><input data-qty inputmode="numeric" autocomplete="off" aria-label="Quantity: ${name}" hidden><button type="button" class="step add" data-step="1" aria-label="Add one to cart: ${name}">${icon('plus')}<span>Add</span></button></div></div>
 </li>`;
 };
 
@@ -91,7 +95,7 @@ export const enquiryForm = (ctx, { id = '' } = {}) => {
   const { site } = ctx;
   return `<form class="enquiry"${id ? ` id="${id}"` : ''} data-enquiry>
 <div class="basket" data-basket hidden>
-<h3>Your enquiry list</h3>
+<div class="basket-head"><h3>Your cart</h3><button type="button" class="linkish" data-clear-cart>Clear cart</button></div>
 <ul></ul>
 </div>
 <label>Product or service<input name="product" required placeholder="Machine, part or service"></label>

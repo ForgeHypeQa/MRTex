@@ -58,7 +58,8 @@ for (const m of data.machines.machines) {
   check(data.videos[m.video], `machine "${m.name}" points to a missing video`);
 }
 for (const p of data.products.products) check(data.products.groups.includes(p.group), `product "${p.name}" has unknown group`);
-for (const i of data.stock.items) check(data.stock.departments.includes(i.department), `stock ${i.ref} has unknown department`);
+const sectionNames = data.stock.sections.map((s) => s.name);
+for (const i of data.stock.items) check(sectionNames.includes(i.section), `stock ${i.ref} has unknown section "${i.section}"`);
 
 // ---------------------------------------------------------------- assets
 /** Width and height of a WebP file, read from its header. */

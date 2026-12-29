@@ -95,7 +95,7 @@ ${featuredProducts.map((p) => productCard(ctx, p)).join('\n')}
 </div>
 <div class="buttons center">
 <a class="btn btn-outline" href="${root}parts/">All parts ${icon('right')}</a>
-<a class="btn btn-outline" href="${root}parts/#stock">Search parts in stock ${icon('search')}</a>
+<a class="btn btn-outline" href="${root}parts/#stock">Open the parts finder ${icon('search')}</a>
 </div>
 </div>
 </section>

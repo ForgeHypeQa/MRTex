@@ -78,26 +78,42 @@
   place-items: center;
 }
 
-.list-button {
+.cart-button {
   display: flex;
   align-items: center;
   gap: 8px;
   height: 46px;
-  padding: 0 12px;
+  padding: 0 10px 0 12px;
   border: 1px solid #555;
-  font: 700 17px var(--display);
+  font: 700 18px var(--display);
 }
 
-.list-button b {
-  min-width: 22px;
-  padding: 1px 6px;
+.cart-button .i {
+  width: 24px;
+  height: 24px;
+}
+
+.cart-button b {
+  min-width: 26px;
+  padding: 2px 7px;
+  border-radius: 13px;
   background: var(--orange);
   color: #080808;
   text-align: center;
 }
 
-.list-button:hover {
+.cart-button:hover {
   border-color: var(--orange);
+}
+
+.cart-button.bump b {
+  animation: bump 0.45s;
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.45);
+  }
 }
 
 /* ---------------------------------------------------------- sections */
@@ -361,12 +377,12 @@
     font-size: 15px;
   }
 
-  .list-button {
+  .cart-button {
     height: 40px;
     margin-left: auto;
   }
 
-  .list-button + .btn-sm {
+  .cart-button + .btn-sm {
     margin-left: 0;
   }
 
@@ -479,8 +495,8 @@
     margin-right: 5px;
   }
 
-  /* Narrow phones: the enquiry list takes the quote button's place (Quote stays in the dock). */
-  .list-button:not([hidden]) + .btn-sm {
+  /* Narrow phones: the header keeps the cart; Quote stays in the dock. */
+  .bar .btn-sm {
     display: none;
   }
 

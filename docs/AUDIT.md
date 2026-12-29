@@ -6,7 +6,7 @@ Date: 29 December 2026. Covers the single-page site first imported to this repos
 
 The original site looked finished but was hard to sell from and hard to hand over: one long page, enquiries only through the visitor's email app, no WhatsApp, no page that a search engine could land a buyer on for a specific machine or part, and a repository of 31 loose files with minified code.
 
-The rebuild keeps the look and all the content, splits it into 46 real pages, adds WhatsApp and an enquiry list, and puts the code and content in a structure another developer can pick up.
+The rebuild keeps the look and all the content, splits it into 46 real pages, adds WhatsApp, a parts finder and an enquiry cart, and puts the code and content in a structure another developer can pick up.
 
 Twelve items still need information or a decision from the business. They are listed under [Open items](#open-items).
 
@@ -46,7 +46,8 @@ Lighthouse's SEO score only covers basics such as a title and a crawlable page. 
 | --- | --- |
 | The only enquiry route was a form that opened the visitor's email app. Many phone users have no mail app set up. | The form now sends by WhatsApp or email. An optional form service can deliver straight to the inbox (`formEndpoint`). |
 | No WhatsApp anywhere. | WhatsApp on the form, machine and part pages, contact page, footer and a fixed call / WhatsApp / quote bar on phones. |
-| A buyer needing several parts had to enquire one line at a time. | Enquiry list: add stock lines, set quantities, send one message. The message carries each reference and store-list page. |
+| A buyer needing several parts had to enquire one line at a time. | Enquiry cart: **+** adds a stock line and each further press adds one more. Lines in the cart are marked, and one message carries every quantity, reference and store-list page. |
+| Stock was grouped under store-room headings such as "Auxiliary" and "Transmission". | Parts finder: seven numbered points on a machine photo open the parts for that section. 26 lines were moved out of the catch-all group into the section they belong to. |
 | One page of about 7,700 px (9,900 px on a phone) mixing machines, parts, stock, videos and services. "Products", "Machines" and "Stock" overlapped. | Five sections: Machines, Spare Parts, Services, About, Contact. The home page is a short route into each. |
 | A four-link strip for machinery, parts, cylinders and service existed in the page but was hidden. | Shown under the hero, with live counts. |
 | Machine pages ended without a next step. | Each machine page has quote and WhatsApp buttons, a video, related machines and a closing call-to-action band. |
@@ -83,7 +84,7 @@ Lighthouse's SEO score only covers basics such as a title and a crawlable page. 
 
 | Finding | Action |
 | --- | --- |
-| No privacy information. | Privacy page describing exactly what the form, enquiry list and videos do. |
+| No privacy information. | Privacy page describing exactly what the form, enquiry cart and videos do. |
 | Third-party brand names (ABB, Memminger, Groz-Beckert and others) used without a notice. | Trademark line in the footer and on the privacy page. |
 | Location given only as "Dhaka, Bangladesh". | Fields for street address, hours, map link and Facebook, shown once filled in. See open items. |
 

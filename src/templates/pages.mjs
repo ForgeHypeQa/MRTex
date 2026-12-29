@@ -66,7 +66,7 @@ ${whatsappButton(ctx, `Hello ${site.name}, I would like to arrange a technical s
 export const aboutPage = (ctx) => {
   const { root, site, data } = ctx;
   const { machines, families } = data.machines;
-  const { items, departments } = data.stock;
+  const { items, sections } = data.stock;
   const inStock = items.filter((i) => i.qty !== 0 && i.qty != null).length;
 
   const body = `${pageHead({
@@ -98,7 +98,7 @@ export const aboutPage = (ctx) => {
 <dl class="facts">
 <div><dt>${machines.length}</dt><dd>HUIXING machine configurations across ${families.length} families</dd></div>
 <div><dt>${inStock}</dt><dd>spare-part lines in stock on the 2026 store list</dd></div>
-<div><dt>${departments.length}</dt><dd>parts departments, from oil &amp; air to transmission</dd></div>
+<div><dt>${sections.filter((s) => s.number).length}</dt><dd>machine sections in the parts finder, from yarn feeding to frame &amp; doors</dd></div>
 <div><dt>${data.services.length}</dt><dd>technical services, from cylinder measurement to installation</dd></div>
 </dl>
 </div>
@@ -110,7 +110,7 @@ export const aboutPage = (ctx) => {
 <h2>Where to start</h2>
 <div class="routes routes-cards">
 <a href="${root}machines/">${icon('machine')}<span>New Machinery<small>Single jersey, double jersey, jacquard, terry, fleece and auto-striping</small></span></a>
-<a href="${root}parts/">${icon('parts')}<span>Spare Parts<small>Search the store list and send one enquiry for everything you need</small></span></a>
+<a href="${root}parts/#stock">${icon('parts')}<span>Spare Parts<small>Tap the machine in the parts finder, add what you need and send one enquiry</small></span></a>
 <a href="${root}services/">${icon('tools')}<span>Technical Service<small>Cylinder measurement, troubleshooting, sourcing and installation</small></span></a>
 </div>
 </div>
@@ -213,8 +213,8 @@ export const privacyPage = (ctx) => {
       ? `When you send the enquiry form, the details you enter are sent to ${esc(site.name)} so that we can reply. `
       : `This website does not store the details you type into the enquiry form. `
   }When you choose WhatsApp or email, the form prepares a message in that app and you send it yourself. ${esc(site.name)} then receives what you sent and uses it only to answer your enquiry.</p>
-<h2 class="h3">Enquiry list</h2>
-<p>Parts you add to your enquiry list are saved in your own browser so the list is still there on the next page. Clear the list, or your browser data, to remove it.</p>
+<h2 class="h3">Enquiry cart</h2>
+<p>Parts you add to your cart are saved in your own browser so the cart is still there on the next page. Clear the cart, or your browser data, to remove it.</p>
 <h2 class="h3">Videos</h2>
 <p>Machine videos are hosted by YouTube. Nothing is loaded from YouTube until you press play; after that, YouTube's own privacy terms apply to the player.</p>
 ${site.analytics?.googleTagId ? `<h2 class="h3">Analytics</h2>\n<p>We use Google Analytics to count visits and see which pages are useful. It sets cookies in your browser.</p>` : ''}

@@ -46,6 +46,8 @@ const ICONS = {
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-14v5l3 2',
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  cart: 'M3 4h2.5l2.2 10.5h9.8L20 7H6.5M9 19.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
   check: 'M4 12l5 5L20 6',
   play: 'M7 4l13 8-13 8Z',
   machine: 'M2 5l10-3 10 3v2H2ZM5 7v5h14V7M9 7v5m6-5v5M3 21l2-9h14l2 9H3Zm4 0 1-6h8l1 6',

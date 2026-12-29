@@ -208,13 +208,11 @@
 }
 
 .tiles > *:hover,
-.chips button:hover,
-.departments button:hover {
+.chips button:hover {
   outline: 2px solid var(--orange);
 }
 
 .tiles [aria-pressed="true"],
-.departments [aria-pressed="true"],
 .playlist [aria-pressed="true"] {
   background: #101010;
   border-color: #101010;
@@ -351,8 +349,21 @@
   border-left: 3px solid var(--orange);
 }
 
+.basket-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
 .basket h3 {
   font-size: 20px;
+}
+
+.basket-head button {
+  flex: none;
+  white-space: nowrap;
 }
 
 .basket ul {
@@ -405,6 +416,47 @@
 .basket .i {
   width: 15px;
   height: 15px;
+}
+
+/* ------------------------------------------- toast (cart confirmation) */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: min(92vw, 560px);
+  padding: 13px 16px;
+  border-left: 5px solid var(--orange);
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 10px 30px #0006;
+  transform: translateX(-50%);
+  animation: toast-in 0.25s;
+}
+
+.toast button {
+  flex: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--orange);
+  color: var(--orange);
+  font: 700 16px var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
 }
 
 /* ------------------------------------------------------------ dialog */
@@ -640,6 +692,11 @@ iframe {
 
   .playlist button {
     font-size: 20px;
+  }
+
+  /* sit above the fixed contact bar */
+  .toast {
+    bottom: 70px;
   }
 
   .heading .search {
