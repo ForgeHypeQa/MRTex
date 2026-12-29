@@ -87,15 +87,26 @@ function play(i){
 }
 const covers=['studio','73','72','twoway','74','71']
 const photo=r=>r.source===11?'twoway':r.group===3?'74':covers[r.group]
-let modelLimit=8
+let modelLimit=8,returnCard=''
+function machineView(mode){
+ $('models').className=mode==='grid'?'photoGrid':'list'
+ for(const v of ['list','grid'])$(v+'Mode').setAttribute?.('aria-pressed',String(mode===v))
+}
 function family(n,more=false){
  chosen=n;if(!more)modelLimit=8
- $('families').innerHTML=families.map((name,i)=>'<button aria-pressed="'+(i===n)+'" onclick="family('+i+')"><img loading=lazy alt="" src="'+covers[i]+'.webp">'+name+'</button>').join('')
- const a=range.filter(r=>(!n||r.group===n)&&matchMachine(r,$('machineQ').value)).sort((x,y)=>[11,1,4,18].includes(y.source)-[11,1,4,18].includes(x.source)||Number(y.source===11)-Number(x.source===11))
- $('hits').textContent=a.length+' of '+range.length+' configurations · Series photos are illustrative unless identified.'
- $('models').innerHTML=a.slice(0,modelLimit).map(r=>'<a href="#machine-'+r.i+'" class=card>'+pic({name:families[r.group]+' series illustration',img:photo(r)})+'<small>'+families[r.group]+'</small><b>'+r.name+'</b><span>Details '+icon('ne')+'</span></a>').join('')||'<button class=textlink onclick="clearMachine()">Clear filters</button>'
+ if(!$('families').innerHTML)$('families').innerHTML=families.map((name,i)=>'<button onclick="family('+i+')">'+(i?name:'All')+'</button>').join('')
+ document.querySelectorAll('#families button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ const matches=range.filter(r=>matchMachine(r,$('machineQ').value))
+ const a=matches.filter(r=>!n||r.group===n).sort((x,y)=>[11,1,4,18].includes(y.source)-[11,1,4,18].includes(x.source)||Number(y.source===11)-Number(x.source===11))
+ $('hits').textContent=a.length+(a.length===1?' model':' models')+(n?' · '+families[n]:'')
+ $('models').innerHTML=a.slice(0,modelLimit).map(r=>{
+ const detail=r.source===11?'38″ · 72 feeders · 24G':r.source===1?'25–44″ · 7–42G':r.source===4?'25–44″ · 7–18G':r.source===18?'3–12G':''
+ return '<a class="modelRow" id="pick'+r.i+'" href="#machine-'+r.i+'" onclick="returnCard=this.id"><div class=machinePic><img loading=lazy alt="" src="'+(r.source===11?'71':photo(r))+'.webp"></div><div class=modelCopy><small>'+families[r.group]+'</small><b>'+r.name+'</b>'+(detail?'<span>'+detail+'</span>':'')+'</div><i>'+icon('ne')+'</i></a>'
+ }).join('')||'<div class=noMachines>No matching machines. <button onclick="clearMachine()">Reset filters</button></div>'
  $('nextModel').hidden=a.length<=modelLimit
+ $('nextModel').textContent='Show '+Math.min(8,Math.max(0,a.length-modelLimit))+' more ↓'
 }
+machineView(typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches?'list':'grid')
 function clearMachine(){$('machineQ').value='';family(0)}
 function machineQuote(i){const r=range[i];quote('HUIXING — '+r.name);$('enquiry').elements.notes.placeholder='Fabric, gauge, diameter, quantity and factory location'}
 $('machineQ').oninput=()=>family(chosen)
@@ -139,7 +150,7 @@ function route(){
  $('viewer').innerHTML=m?machine(m):''
  document.title=m?m.name+' | M.R. TEX':'M.R. TEX — Circular Knitting Machinery & Spare Parts'
  if(m){$('screen').innerHTML='';window.scrollTo({top:0,behavior:'instant'})}
- else if(was){play(0);const el=$(location.hash.slice(1))||$('home');el.scrollIntoView({behavior:'instant'})}
+ else if(was){play(0);const el=$(location.hash.slice(1))||$('home');if(location.hash==='#series'&&returnCard&&$(returnCard)){$(returnCard).scrollIntoView({behavior:'instant',block:'center'});$(returnCard).focus({preventScroll:true})}else el.scrollIntoView({behavior:'instant'});returnCard=''}
 }
 addEventListener('hashchange',route)
 

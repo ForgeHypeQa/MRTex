@@ -61,3 +61,42 @@ dialog{overflow-y:auto}#content .step input{margin:0;padding:0}#content .step bu
 #items .isSelected .plus:disabled{opacity:1;background:#e1c7b9;color:#655349}
 #content .selectedQty{display:block;background:#ffebdf;color:#17110d;border-left:4px solid #ff5b16;padding:12px;font-weight:bold;width:100%;margin-top:15px}
 @media(max-width:1050px){#items .isSelected .inCart{flex-direction:column;gap:3px;padding:0 2px}#items .inCart em{font-size:13px}#items .inCart strong{font-size:18px}}
+
+/* Machine catalogue */
+#series{background:#f7f7f6;color:#141414;border-top:1px solid #eee}
+.seriesHead,.seriesBar,.views,.modelRow,.machinePic,.modelRow i{display:flex;align-items:center}
+.seriesHead,.seriesBar{justify-content:space-between;gap:16px}
+.seriesHead .kicker{font:700 11px Arial;letter-spacing:.22em;color:#636363}
+.seriesHead h2{margin:7px 0 0;line-height:1}.seriesHead h2:before{margin-right:9px}
+.seriesHead .modelSearch{margin:0;width:340px;max-width:100%;height:46px;border:1px solid #ddd;border-radius:10px;padding:0 14px;gap:10px}
+.modelSearch:focus-within{outline:2px solid var(--blue)}.modelSearch input{width:100%;min-width:0;font:15px Arial}
+#families{display:flex;gap:8px;margin:24px 0 0;padding-bottom:20px;border-bottom:1px solid #dedede}
+#families button{border:1px solid #ddd;background:#fff;border-radius:30px;padding:0 19px;min-height:42px;font:600 14px Arial;text-transform:none;letter-spacing:0;white-space:nowrap;box-shadow:none}
+#families button:hover{outline:none;border-color:#999}
+#families button[aria-pressed=true]{background:#171717;border-color:#171717;color:white;box-shadow:none}
+#families button[aria-pressed=true]:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff641d;margin:0 7px 2px 0}
+.seriesBar{margin:14px 0}#hits{font:600 14px Arial;text-transform:none;letter-spacing:0;color:#474747}
+.views{background:#eaeae8;padding:3px;border-radius:10px}.views button{display:grid;place-items:center;width:41px;height:34px;color:#686868;border-radius:8px}.views svg{width:18px;height:18px}.views [aria-pressed=true]{background:#fff;color:#111;box-shadow:0 1px 4px #0002}
+#models{gap:14px;margin:0 0 18px}#models.list{grid-template-columns:1fr;gap:10px}
+.modelRow{background:white;border-radius:14px;position:relative;min-width:0;border:1px solid #e9e9e7;transition:border-color .18s,box-shadow .18s}
+.modelRow:hover,.modelRow:focus-visible{border-color:var(--blue);box-shadow:0 5px 16px #1111}
+.machinePic{justify-content:center;flex:none}.machinePic img{width:100%;height:100%;object-fit:contain}
+.modelCopy small{display:block;font:600 10px/1.3 Arial;letter-spacing:.12em;text-transform:uppercase;color:#727272}
+.modelCopy b{display:block;margin:6px 0 0;font:600 18px/1.25 Arial;letter-spacing:-.035em;text-transform:none}
+.modelCopy span{display:block;margin-top:7px;font:13px/1.3 Arial;color:#575757}
+.modelRow i{justify-content:center;border-radius:50%;background:#f4f4f2;flex:none;width:32px;height:32px}
+.modelRow i svg{width:17px;height:17px}.modelRow:hover i{background:var(--blue)}
+.list .modelRow{padding:13px 18px;gap:20px}.list .machinePic{width:135px;height:96px}.list .modelRow i{margin-left:auto}
+.photoGrid .modelRow{flex-direction:column;align-items:stretch;padding:18px}.photoGrid .machinePic{width:100%;height:170px;padding:12px 5px;margin-bottom:12px}.photoGrid .modelRow i{position:absolute;right:12px;top:12px}
+.guideNote{display:block;font:13px/1.5 Arial;color:#666;margin-top:18px}.noMachines{grid-column:1/-1;padding:28px;text-align:center;background:white}.noMachines button{text-decoration:underline}
+@media(max-width:1000px){#models.photoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#families button{padding:0 12px}}
+@media(max-width:760px){
+.seriesHead{display:grid;grid-template-columns:1fr;gap:17px}.seriesHead .modelSearch{width:100%;max-width:none}.modelSearch input{font-size:16px}
+#series .series{padding-block:30px}.seriesHead h2{font-size:34px}
+#families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;padding-bottom:16px}
+#families button{white-space:normal;font-size:13px;padding:0 3px;border-radius:10px;line-height:1.15}
+#families button[aria-pressed=true]:before{margin-right:4px;width:6px;height:6px}
+.seriesBar{margin:10px 0}#hits{font-size:13px}.list .modelRow{padding:12px;gap:12px}.list .machinePic{width:27%;height:84px}.list .modelRow i{width:26px;height:26px}
+.modelCopy b{font-size:16px}.modelCopy small{letter-spacing:.09em}.modelCopy span{font-size:12px}
+#models.photoGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photoGrid .modelRow{padding:12px}.photoGrid .machinePic{height:120px;padding:15px 0 0}.photoGrid .modelRow i{right:7px;top:7px;width:24px;height:24px}.photoGrid .modelCopy b{font-size:15px}
+}
